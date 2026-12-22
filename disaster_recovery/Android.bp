@@ -5,16 +5,23 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-cc_binary {
+rust_binary {
     name: "flags_health_check",
+    defaults: ["yasvara_hw_rust_defaults"],
+    crate_name: "flags_health_check",
     host_supported: true,
-    srcs: ["disaster_recovery.cc"],
-    shared_libs: [
-        "libbase",
-        "server_configurable_flags",
+    edition: "2021",
+    srcs: ["rust/src/main.rs"],
+    rustlibs: [
+        "libandroid_logger",
+        "liblog_rust",
     ],
-    cflags: [
-        "-Werror",
-    ],
+    target: {
+        android: {
+            rustlibs: [
+                "librustutils",
+            ],
+        },
+    },
     init_rc: ["flags_health_check.rc"],
 }
